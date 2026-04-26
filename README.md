@@ -1,6 +1,6 @@
 
 
-# Real-Time Face Mask Detection
+# Real-Time Face Mask Detection 😷
 A binary classification model that detects whether a person is wearing a face mask or not, using the webcam in real time.
 ## Description
 The project trains a convolutional neural network based on **MobileNetV2** (transfer learning using ImageNet weights) to classify images into two categories:
@@ -62,7 +62,7 @@ The webcam will open. Press `q` to exit.
 
 ----
 
-# Detección de Cubrebocas en Tiempo Real
+# Detección de Cubrebocas en Tiempo Real 😷
 
 Modelo de clasificación binaria que detecta si una persona usa cubrebocas o no, usando la cámara web en tiempo real.
 
