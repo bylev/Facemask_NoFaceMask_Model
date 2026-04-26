@@ -1,3 +1,67 @@
+
+
+# Real-Time Face Mask Detection
+A binary classification model that detects whether a person is wearing a face mask or not, using the webcam in real time.
+## Description
+The project trains a convolutional neural network based on **MobileNetV2** (transfer learning using ImageNet weights) to classify images into two categories:
+- `with_mask` — person wearing a face mask
+- `without_mask` — person not wearing a face mask
+Once trained, the model is used in real time to capture frames from the webcam, classify each frame and display the label `Mask` (green) or `No Mask` (red) on screen.
+## Dataset
+| Class | Images |
+|-------|----------|
+| with_mask | 3,725 |
+| without_mask | 3,828 |
+| **Total** | **7,553** |
+The images are automatically split 80/20 for training and validation.
+## Model architecture
+```
+MobileNetV2 (frozen base, weights=imagenet)
+    └── GlobalAveragePooling2D
+    └── Dense(128, relu)
+    └── Dense(1, sigmoid)
+```
+- Optimizer: Adam  
+- Loss function: Binary Crossentropy  
+- Epochs: 10
+## Project structure
+```
+Facemask_NoFaceMask_Model/
+├── dataset/
+│   └── data/
+│       ├── with_mask/
+│       └── without_mask/
+├── train_model.py       # Model training and saving
+├── detect_realtime.py   # Real-time detection with webcam
+└── model.h5             # Trained model
+```
+
+
+## Requirements
+```bash
+pip install tensorflow opencv-python numpy matplotlib
+```
+> Python 3.10–3.12 and TensorFlow 2.x are recommended.
+## Usage
+### 1. Train the model
+Ensure you have the images in `dataset/data/with_mask/` and `dataset/data/without_mask/`, then run:
+```bash
+python train_model.py
+```
+This generates the `model.h5` file upon completion.
+### 2. Real-time detection
+```bash
+python detect_realtime.py
+```
+The webcam will open. Press `q` to exit.
+## Technologies
+- Python 3
+- TensorFlow / Keras
+- OpenCV
+- MobileNetV2 (transfer learning)
+
+----
+
 # Detección de Cubrebocas en Tiempo Real
 
 Modelo de clasificación binaria que detecta si una persona usa cubrebocas o no, usando la cámara web en tiempo real.
